@@ -1,0 +1,6 @@
+<resources>
+    <dimen name="abc_edit_text_inset_horizontal_material">4dp</dimen>
+    <dimen name="abc_edit_text_inset_top_material">4dp</dimen>
+    <dimen name="abc_edit_text_inset_bottom_material">4dp</dimen>
+</resources>
+
