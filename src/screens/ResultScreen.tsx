@@ -6,10 +6,12 @@ import {
   TouchableOpacity,
   SafeAreaView,
 } from 'react-native';
+import {useSafeAreaInsets} from 'react-native-safe-area-context';
 import {useGame} from '../contexts/GameContext';
 import {ResultScreenProps} from '../types/navigation';
 
 export default function ResultScreen({navigation}: ResultScreenProps) {
+  const insets = useSafeAreaInsets();
   const {state, resetGame} = useGame();
 
   const handleRestart = () => {
@@ -25,6 +27,11 @@ export default function ResultScreen({navigation}: ResultScreenProps) {
 
   return (
     <SafeAreaView style={styles.container}>
+      <TouchableOpacity
+        style={[styles.backButton, {top: insets.top + 10}]}
+        onPress={() => navigation.navigate('Home')}>
+        <Text style={styles.backButtonText}>← 戻る</Text>
+      </TouchableOpacity>
       <View style={styles.content}>
         <Text style={styles.title}>結果</Text>
 
@@ -123,5 +130,26 @@ const styles = StyleSheet.create({
     color: '#fff',
     fontSize: 24,
     fontWeight: 'bold',
+  },
+  backButton: {
+    position: 'absolute',
+    left: 20,
+    zIndex: 1000,
+    paddingVertical: 8,
+    paddingHorizontal: 12,
+    backgroundColor: '#fff',
+    borderRadius: 8,
+    borderWidth: 1,
+    borderColor: '#ddd',
+    elevation: 2,
+    shadowColor: '#000',
+    shadowOffset: {width: 0, height: 1},
+    shadowOpacity: 0.22,
+    shadowRadius: 2.22,
+  },
+  backButtonText: {
+    fontSize: 16,
+    color: '#4CAF50',
+    fontWeight: '600',
   },
 });

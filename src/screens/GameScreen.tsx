@@ -5,7 +5,9 @@ import {
   StyleSheet,
   SafeAreaView,
   ActivityIndicator,
+  TouchableOpacity,
 } from 'react-native';
+import {useSafeAreaInsets} from 'react-native-safe-area-context';
 import {useGame} from '../contexts/GameContext';
 import VoiceRecognitionService from '../services/VoiceRecognitionService';
 import {GameScreenProps} from '../types/navigation';
@@ -13,6 +15,7 @@ import {GameScreenProps} from '../types/navigation';
 type FeedbackType = 'none' | 'correct' | 'incorrect' | 'retry';
 
 export default function GameScreen({navigation}: GameScreenProps) {
+  const insets = useSafeAreaInsets();
   const {state, submitAnswer, nextProblem} = useGame();
   const [feedback, setFeedback] = useState<FeedbackType>('none');
   const [isProcessing, setIsProcessing] = useState(false);
@@ -157,6 +160,11 @@ export default function GameScreen({navigation}: GameScreenProps) {
 
   return (
     <SafeAreaView style={styles.container}>
+      <TouchableOpacity
+        style={[styles.backButton, {top: insets.top + 10}]}
+        onPress={() => navigation.navigate('Home')}>
+        <Text style={styles.backButtonText}>← 戻る</Text>
+      </TouchableOpacity>
       <View style={styles.header}>
         <Text style={styles.score}>
           {state.correctCount} / {state.currentProblemIndex + 1}
@@ -168,7 +176,13 @@ export default function GameScreen({navigation}: GameScreenProps) {
 
       <View style={styles.content}>
         <View style={styles.problemContainer}>
-          <Text style={styles.problemText}>{problemText}</Text>
+          <Text
+            style={styles.problemText}
+            numberOfLines={1}
+            adjustsFontSizeToFit={true}
+            minimumFontScale={0.5}>
+            {problemText}
+          </Text>
         </View>
 
         <View style={styles.feedbackContainer}>
@@ -249,12 +263,39 @@ const styles = StyleSheet.create({
   },
   problemContainer: {
     marginBottom: 60,
+    width: '100%',
+    alignItems: 'center',
+    justifyContent: 'center',
+    paddingHorizontal: 10,
   },
   problemText: {
     fontSize: 64,
     fontWeight: 'bold',
     color: '#333',
     textAlign: 'center',
+    flexShrink: 1,
+    maxWidth: '100%',
+  },
+  backButton: {
+    position: 'absolute',
+    left: 20,
+    zIndex: 1000,
+    paddingVertical: 8,
+    paddingHorizontal: 12,
+    backgroundColor: '#fff',
+    borderRadius: 8,
+    borderWidth: 1,
+    borderColor: '#ddd',
+    elevation: 2,
+    shadowColor: '#000',
+    shadowOffset: {width: 0, height: 1},
+    shadowOpacity: 0.22,
+    shadowRadius: 2.22,
+  },
+  backButtonText: {
+    fontSize: 16,
+    color: '#4CAF50',
+    fontWeight: '600',
   },
   feedbackContainer: {
     minHeight: 150,
